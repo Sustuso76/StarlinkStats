@@ -4,3 +4,4 @@ StarlinkStats/@Resources/data.txt.tmp
 StarlinkStats/@Resources/heartbeat.ini
 __pycache__/
 *.pyc
+dist/

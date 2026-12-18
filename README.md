@@ -25,7 +25,7 @@ A set of [Rainmeter](https://www.rainmeter.net/) skins that show live statistics
 - Windows 10 or 11
 - [Rainmeter](https://www.rainmeter.net/) 4.5 or later
 - [Python](https://www.python.org/) 3.8 or later, with `pythonw` on the `PATH` (the default for the python.org installer and the Python install manager)
-- A Starlink dish that your PC can reach at `192.168.100.1`. This works out of the box on the Starlink router. If you use your own router with Starlink in bypass mode, the dish is usually still reachable. If it isn't, add a static route to `192.168.100.1` through the WAN interface.
+- Your PC must be able to reach the **dish** at `192.168.100.1`. This is the dish itself, not the Starlink router (which is usually `192.168.1.1`). With the Starlink router this works out of the box: the router forwards the traffic to the dish. If you use your own router with Starlink in bypass mode and the dish isn't reachable, add a static route to `192.168.100.1` through your router's WAN interface.
 
 Tested with Rainmeter 4.5.28, Python 3.14 and a Standard (rev3) dish on firmware 2026.11.
 
@@ -121,6 +121,14 @@ All strings live in **`@Resources\translations.py`**. Edit them there, not in th
 3. Run `python translations.py`.
 
 Translations other than English and Italian have not been reviewed by native speakers yet. Pull requests with corrections are very welcome.
+
+## Building a release
+
+```
+python tools/build_rmskin.py 1.0
+```
+
+This writes `dist/StarlinkStats_1.0.rmskin`, with the runtime files left out. Before building, set the language of every module back to English, so that the package installs in English. Don't install the package on a PC where `Skins\StarlinkStats` is a link to your working copy, because the installer replaces that folder.
 
 ## Troubleshooting
 
